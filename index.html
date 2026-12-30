@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Painel de vendas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="miolo capa">
+      <div>
+        <h1>Vendas da papelaria</h1>
+        <p id="periodo" class="periodo"></p>
+        <p id="total" class="total" aria-live="polite"></p>
+        <p id="destaque"></p>
+        <dl>
+          <div><dt>Vendas</dt><dd id="quantidade"></dd></div>
+          <div><dt>Valor médio por venda</dt><dd id="media"></dd></div>
+        </dl>
+      </div>
+      <div>
+        <h2>Faturamento por mês</h2>
+        <div id="meses" class="meses"></div>
+        <p class="dica">Toque em um mês para ver só ele.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="miolo">
+    <button id="limpar" type="button" hidden></button>
+
+    <div class="dupla">
+      <section>
+        <h2>Categorias</h2>
+        <div id="categorias"></div>
+        <p class="dica">Toque em uma categoria para filtrar o painel.</p>
+      </section>
+      <section>
+        <h2>Produtos que mais faturam</h2>
+        <ol id="produtos"></ol>
+        <button id="todos" type="button" aria-expanded="false"></button>
+      </section>
+    </div>
+
+    <h2 class="titulo-estoque">Estoque em 1º de dezembro</h2>
+    <div class="dupla iguais">
+      <section class="faltar">
+        <h3>Pode faltar</h3>
+        <p>O estoque é menor que as vendas dos últimos 90 dias.</p>
+        <ul id="faltar"></ul>
+      </section>
+      <section class="parado">
+        <h3>Parado há mais de 90 dias</h3>
+        <p id="total-parado"></p>
+        <ul id="parado"></ul>
+      </section>
+    </div>
+    <p class="dica nota">Loja, produtos e vendas fictícios, criados para estudo.</p>
+  </main>
+
+  <script src="dados.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+/* Cores: amarelo de lápis, azul de caneta e vermelho de correção. */
+:root {
+  --lapis: #f5cbe1;
+  --caneta: #c2186b;
+  --correcao: #b3201a;
+  --tinta: #17183b;
+  --papel: #ffffff;
+  --trilho: #e9ebf7;
+  --suave: #565874;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--papel); color: var(--tinta); color-scheme: light; font: 16px/1.45 'Rethink Sans', system-ui, sans-serif; }
+h1, h2, h3, p, dl, dd, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.05; letter-spacing: -.02em; }
+h2 { font-size: 1.3rem; line-height: 1.15; }
+button { min-height: 44px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.miolo { max-width: 1160px; margin: auto; padding-inline: 20px; }
+.dica { margin-top: 12px; font-size: 14px; color: var(--suave); }
+
+/* Capa: total e gráfico dos meses */
+header { background: var(--lapis); }
+header .dica { color: inherit; }
+.capa { display: grid; gap: 32px; padding-block: 32px; }
+.periodo { margin-top: 8px; font-weight: 500; }
+.total { margin-top: 22px; font-size: clamp(2.7rem, 7vw, 4.4rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+#destaque { margin-top: 10px; font-weight: 500; }
+dl { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 22px; }
+dt { font-size: 14px; }
+dd { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+
+.meses { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; height: 250px; margin-top: 14px; }
+.mes { display: flex; flex-direction: column; justify-content: end; align-items: center; gap: 6px; padding: 0; font-size: 14px; }
+.mes b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.mes i { display: block; margin-bottom: -6px; width: min(100%, 54px); min-height: 2px; border-radius: 4px 4px 0 0; background: var(--caneta); transition: height .4s; }
+.mes .nome { width: 100%; padding: 5px 0; border-top: 2px solid var(--tinta); }
+
+.escolhido { font-weight: 700; }
+.mes.escolhido .nome { background: var(--tinta); color: var(--papel); }
+.apagado i { opacity: .3; }
+
+main { padding-block: 24px 48px; }
+#limpar { margin-bottom: 20px; padding: 0 18px; background: var(--tinta); color: var(--papel); font-weight: 600; }
+.dupla { display: grid; gap: 40px; }
+
+.linha { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; width: 100%; padding: 11px 0; text-align: left; }
+.linha b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.trilho { grid-column: 1 / -1; height: 12px; border-radius: 4px; background: var(--trilho); }
+.trilho i { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--caneta); transition: width .4s; }
+.linha small { white-space: nowrap; font-size: 14px; color: var(--suave); }
+#categorias, #produtos { margin-top: 8px; }
+button.linha:hover .trilho { outline: 2px solid var(--caneta); }
+.linha.escolhido > span:first-child { text-decoration: underline 3px; text-underline-offset: 4px; }
+#todos { margin-top: 8px; padding: 0 18px; background: var(--trilho); font-weight: 600; }
+.sem-dados { padding: 14px 0; color: var(--suave); }
+
+.titulo-estoque { margin: 48px 0 16px; font-size: 1.6rem; }
+.iguais { gap: 16px; }
+.iguais section { padding: 22px 20px; border-radius: 16px; }
+.faltar { background: #ffe3df; }
+.parado { background: var(--trilho); }
+h3 { font-size: 1.2rem; }
+.faltar h3 { color: var(--correcao); }
+.iguais li { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid rgb(23 24 59 / .18); }
+.iguais ul { margin-top: 14px; }
+.iguais li span { display: block; font-size: 14px; }
+.iguais li b { flex: none; text-align: right; font-variant-numeric: tabular-nums; }
+.nota { margin-top: 24px; }
+
+@media (min-width: 820px) {
+  .capa { grid-template-columns: 1fr 1.25fr; gap: 56px; padding-block: 44px; }
+  .meses { height: 290px; gap: 12px; }
+  .dupla { grid-template-columns: 1fr 1.25fr; column-gap: 56px; }
+  .iguais { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
